@@ -1,0 +1,178 @@
+
+# Mod key
+set $mod Mod4
+font pango:Hack Nerd Font 12
+
+exec --no-startup-id $HOME/.profile
+ exec --no-startup-id picom
+# ------------------------------
+# Workspaces (numbers)
+# -------------------------------
+set $ws1 "1"
+set $ws2 "2"
+set $ws3 "E"
+set $ws4 "T"
+set $ws5 "U"
+set $ws6 "D"
+set $ws7 "P"
+set $ws8 "S"
+set $ws9 "9"
+set $ws10 "10"
+
+# Switch workspaces
+bindsym $mod+1 workspace number $ws1
+bindsym $mod+2 workspace number $ws2
+bindsym $mod+e workspace  $ws3
+bindsym $mod+t workspace  $ws4
+bindsym $mod+u workspace  $ws5
+bindsym $mod+d workspace  $ws6
+bindsym $mod+p workspace  $ws7
+bindsym $mod+s workspace  $ws8
+bindsym $mod+9 workspace number $ws9
+bindsym $mod+0 workspace number $ws10
+
+# Move focused container to workspace
+bindsym $mod+Shift+1 move container to workspace number $ws1
+bindsym $mod+Shift+2 move container to workspace number $ws2
+bindsym $mod+Shift+e move container to workspace $ws3
+bindsym $mod+Shift+t move container to workspace $ws4
+bindsym $mod+Shift+u move container to workspace $ws5
+bindsym $mod+Shift+d move container to workspace $ws6
+bindsym $mod+Shift+p move container to workspace $ws7
+bindsym $mod+Shift+s move container to workspace $ws8
+bindsym $mod+Shift+9 move container to workspace number $ws9
+bindsym $mod+Shift+0 move container to workspace number $ws10
+
+bindsym $mod+space exec rofi -show drun
+
+exec_always --no-startup-id ~/.config/i3/enable_natural_scroll.sh
+
+# Remove borders at top of windows
+# for_window [class=".*"] border none
+# -------------------------------
+# Gaps between windows
+# -------------------------------
+# gaps inner 10
+# gaps outer 10
+
+# -------------------------------
+# Terminal
+# -------------------------------
+# Tiled terminal
+bindsym $mod+Return exec alacritty
+# Floating terminal
+bindsym $mod+Shift+Return exec --no-startup-id alacritty --class FloatingTerminal
+for_window [class="FloatingTerminal"] floating enable
+
+# -------------------------------
+# Scratchpad terminal
+# -------------------------------
+bindsym $mod+minus move scratchpad
+bindsym $mod+Shift+minus scratchpad show
+
+# -------------------------------
+# Window management
+# --------------------reload-----------
+# Kill focused window
+bindsym $mod+Shift+c kill
+
+# Focus windows
+bindsym $mod+h focus left
+bindsym $mod+j focus down
+bindsym $mod+k focus up
+bindsym $mod+l focus right
+
+# Move windows
+bindsym $mod+Shift+h move left
+bindsym $mod+Shift+j move down
+bindsym $mod+Shift+k move up
+bindsym $mod+Shift+l move right
+
+# Split windows
+bindsym $mod+v split v
+bindsym $mod+b split h
+
+# Toggle floating
+# bindsym $mod+Shift+space floating toggle
+
+# Resize mode
+mode "resize" {
+    bindsym h resize shrink width 10 px or 10 ppt
+    bindsym j resize grow height 10 px or 10 ppt
+    bindsym k resize shrink height 10 px or 10 ppt
+    bindsym l resize grow width 10 px or 10 ppt
+    bindsym Escape mode "default"
+}
+bindsym $mod+r mode "resize"
+
+exec_always --no-startup-id feh --bg-fill ~/Documents/Images/westHamDark.png
+
+# exec --no-startup-id stalonetray
+exec --no-startup-id blueman-applet
+
+# Reload / Exit
+bindsym $mod+Shift+q exit
+
+# -------------------------------
+# Launchers
+# -------------------------------
+# bindsym $mod+d exec --no-startup-id dmenu_run
+# bindsym $mod+Shift+v exec pavucontrol       # Volume GUI
+# bindsym $mod+Shift+b exec brightnessctl-gui # Brightness GUI (optional)
+# bindsym $mod+Shift+s exec gnome-control-center # Full settings GUI
+
+# -------------------------------
+# Border settings
+# -------------------------------
+
+# Use a 5px pixel border (no titlebar)
+default_border pixel 3
+
+# Floating windows can still have a normal border with titlebar (optional)
+default_floating_border normal
+
+# Hide borders on single-window workspaces to maximize space
+hide_edge_borders smart
+
+# Make focused window stand out 
+client.focused          #cba6f7 #e35f5f #ffffff #1e1e2e
+client.focused_inactive #444444 #444444 #888888 #222222
+client.unfocused        #222222 #222222 #888888 #111111
+client.urgent           #ff0000 #ff0000 #ffffff #900000
+
+# -------------------------------
+# Hardware keys (volume / brightness)
+# -------------------------------
+# Replace notifications for volume changes
+set $vol_notify_id 555
+
+bindsym XF86AudioRaiseVolume exec --no-startup-id sh -c "~/.config/i3/volnotify.sh $vol_notify_id +5%"
+bindsym XF86AudioLowerVolume exec --no-startup-id sh -c "~/.config/i3/volnotify.sh $vol_notify_id -5%"
+bindsym XF86AudioMute exec --no-startup-id sh -c "~/.config/i3/volnotify.sh $vol_notify_id toggle"
+
+# Brightness with OSD
+bindsym XF86MonBrightnessUp exec --no-startup-id brightnessctl set +10% && notify-send "Brightness Up"
+bindsym XF86MonBrightnessDown exec --no-startup-id brightnessctl set 10%- && notify-send "Brightness Down"
+
+# Disable trackpad and disable trackpoint acceleration
+# Tog bort disable trackpad
+exec --no-startup-id ~/.config/i3/trackpoint_setup.sh
+# -------------------------------
+# GNOME services
+# -------------------------------
+exec --no-startup-id dunst                    # Notification daemon
+exec --no-startup-id /usr/libexec/gsd-xsettings
+exec --no-startup-id /usr/libexec/gsd-keyboard
+exec --no-startup-id /usr/libexec/gsd-power
+exec --no-startup-id /usr/libexec/gsd-sound
+exec --no-startup-id nm-applet
+
+
+#Printscreen
+bindsym Print exec scrot -s ~/Bilder/screenshot_%Y-%m-%d_%H-%M-%S.png
+
+# Lock screen before suspend
+exec --no-startup-id xss-lock --transfer-sleep-lock -- sh -c 'i3lock -c a3658c --nofork'
+
+exec_always --no-startup-id sh -c "sleep 1 && ~/.config/polybar/launch_polybar.sh"
+
